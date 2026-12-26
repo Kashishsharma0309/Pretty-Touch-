@@ -1,0 +1,39 @@
+/* home: heading and code search, then the products */
+.open { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 30px clamp(24px, 4vw, 80px); padding: calc(var(--head) + clamp(24px, 2.200vw, 40px)) var(--gutter) clamp(28px, 2.200vw, 40px); overflow: hidden; color: var(--plum); background: var(--wash); }
+.open h1 { position: relative; white-space: nowrap; font: 400 clamp(32px, 3.080vw, 60px)/1.15 var(--show); letter-spacing: -.03em; }
+.open__side { position: relative; display: flex; align-items: flex-end; gap: 14px; } .open__side .ribbon { display: block; }
+.shop--home { padding-bottom: clamp(56px, 6vw, 100px); } .shop--home .cats { padding-bottom: 24px; }
+.invite { position: relative; display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 30px 60px; padding: clamp(48px, 4.6vw, 80px) var(--gutter); overflow: hidden; background: linear-gradient(115deg, var(--mist), #fff 50%, #eef9f7); }
+.invite__words { position: relative; } .invite__words p { max-width: 26em; margin: 10px 0 20px; font-size: clamp(15.5px, 1.2vw, 19px); }
+.invite__show { position: relative; width: min(100%, 440px); margin: 0 auto; padding-top: min(50%, 220px); perspective: 1100px; } .invite__show .orbit { bottom: 29%; z-index: 5; } .invite__show .orbit__in { width: 64%; }
+
+
+.codebar { position: relative; } .codebar label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 5px; }
+.codebar__row { display: flex; align-items: center; gap: 12px; }
+/* a clean paper tag with a real punched hole */
+.codebar__tag { filter: drop-shadow(0 2px 6px rgba(95, 23, 51, .2)); }
+.codebar input { display: block; width: 150px; height: 44px; padding: 0 10px 0 42px; border: 0; border-radius: 0; outline: 0; font: 500 19px/44px Jost, sans-serif; letter-spacing: .14em; color: var(--plum); caret-color: var(--pink);
+  background: linear-gradient(var(--gold), var(--gold)) 0 100%/100% 0 no-repeat, radial-gradient(circle at 22px 50%, transparent 4.5px, #fff 5.200px); clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 72%, 0 28%); transition: background-size .3s var(--out); }
+.codebar input::placeholder { color: #c08a9d; opacity: 1; } .codebar input:focus { background-size: 100% 3px, auto; }
+.codebar p { position: absolute; top: 100%; left: 0; padding-top: 3px; font-size: 14px; line-height: 1.4; white-space: nowrap; color: var(--pink); }
+
+/* explore: a look for the plan */
+.look { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: clamp(30px, 6vw, 100px); align-items: center; padding: clamp(56px, 6vw, 100px) var(--gutter); background: linear-gradient(120deg, #eef9f7, #fff 45%, var(--mist)); }
+.look__plans { display: flex; flex-direction: column; align-items: start; margin-top: clamp(14px, 1.6vw, 28px); }
+.look__plans button { position: relative; font-variant-ligatures: none !important; padding: 7px 0 7px 0; font: 400 clamp(20px, 1.65vw, 28px)/1.2 var(--num); color: #93627a; transition: color .3s, padding .5s var(--out); }
+.look__plans button::before { content: ""; position: absolute; left: 0; top: 50%; width: 0; height: 3px; margin-top: -1px; background: linear-gradient(90deg, var(--gold), var(--gold-lit), var(--gold)); transition: width .5s var(--out); }
+.look__plans button:hover { color: var(--plum); } .look__plans [aria-pressed=true] { color: var(--plum); padding-left: 48px; } .look__plans [aria-pressed=true]::before { width: 36px; }
+.look__view { min-width: 0; perspective: 1500px; } .tray--look { grid-template-columns: repeat(2, 1fr); }
+.tray--look .tray__piece { aspect-ratio: 1.35/1; } .tray--look > :first-child:nth-last-child(3) { grid-row: span 2; }
+.look__sum { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 30px; margin-top: 20px; font-size: 16px; } .look__sum b { font-weight: 500; color: var(--pink); }
+.every { padding-top: clamp(56px, 6vw, 100px); scroll-margin-top: 0; background: #fff; } .every > .big { padding: 0 var(--gutter); }
+
+@media (max-width: 760px), (max-width: 1100px) and (orientation: portrait) {
+  .codebar__tag { flex: 1; min-width: 0; } .codebar input { width: 100%; } .codebar p { position: static; white-space: normal; }
+  .open { grid-template-columns: minmax(0, 1fr); gap: 12px; padding-top: calc(var(--head) + 18px); padding-bottom: 18px; } .open h1 { font-size: clamp(25px, 7.5vw, 52px); }
+  .open__side { flex-direction: column; align-items: stretch; gap: 12px; }
+  .shop--home .cats { padding: 14px var(--gutter) 18px; }
+  .invite { grid-template-columns: minmax(0, 1fr); padding-block: 44px 36px; } .invite__show { width: min(80%, 380px); }
+  .look { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 52px; } .look__plans { flex-direction: row; flex-wrap: wrap; gap: 2px 24px; } .look__plans button { padding: 8px 0 11px; font-size: 21px; } .look__plans [aria-pressed=true] { padding-left: 0; } .look__plans button::before { top: auto; bottom: 4px; } .look__plans [aria-pressed=true]::before { width: 100%; }
+  .tray--look .tray__piece { aspect-ratio: 1/1; } .look__sum .ribbon { flex: 1 1 100%; }
+}

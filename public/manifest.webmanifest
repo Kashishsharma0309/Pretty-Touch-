@@ -1,0 +1,21 @@
+{
+  "name": "Pretty Touch",
+  "short_name": "Pretty Touch",
+  "description": "Jewellery, hair pieces, heels, shoes and bags, picked by hand.",
+  "lang": "en-IN",
+  "id": "/",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#fbdbe7",
+  "categories": ["shopping", "lifestyle"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Explore All", "url": "/explore" },
+    { "name": "Your tray", "url": "/tray" }
+  ]
+}
