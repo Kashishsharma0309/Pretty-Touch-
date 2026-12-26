@@ -3,8 +3,7 @@ import { Link } from 'react-router-dom';
 import { CATEGORIES, OCCASIONS, rupees, useCatalog } from '../lib/catalog.js';
 import { calm, gsap, useMotion } from '../lib/motion.js';
 import { unsplash } from '../lib/photos.js';
-import { addToTray, useTray } from '../lib/tray.js';
-import { Clasp, Ribbon, Photo } from '../components/bits.jsx';
+import { Clasp, Photo } from '../components/bits.jsx';
 import CodeTag from '../components/CodeTag.jsx';
 import Pieces from '../components/Pieces.jsx';
 import Turntable from '../components/Turntable.jsx';
@@ -15,21 +14,21 @@ const lookFor = (day, all) => ['Jewellery', 'Hair', 'Heels', 'Shoes', 'Bags', 'E
   .filter((p, _, list) => p.category !== 'Shoes' || !list.some(x => x.category === 'Heels')).slice(0, 4);
 
 function Look() {
-  const all = useCatalog(), tray = useTray(), view = useRef(null);
+  const all = useCatalog(), view = useRef(null);
   const plans = OCCASIONS.filter(o => lookFor(o, all).length > 2);
   const [day, setDay] = useState(plans.includes('Wedding') ? 'Wedding' : plans[0]);
-  const list = day ? lookFor(day, all) : [], total = list.reduce((n, p) => n + p.price, 0), kept = list.every(p => tray.includes(p.code));
+  const list = day ? lookFor(day, all) : [], total = list.reduce((n, p) => n + p.price, 0);
   const first = useRef(true);
 
   useEffect(() => {
     if (first.current) { first.current = false; return; }
     if (calm) return;
-    const t = gsap.from(view.current.querySelectorAll('.tray__piece, .tray__name'), { yPercent: -60, rotationX: 40, opacity: 0, duration: .7, ease: 'back.out(1.2)', stagger: .05, clearProps: 'all' });
+    const t = gsap.from(view.current.querySelectorAll('.lookbox__piece, .lookbox__name'), { yPercent: -60, rotationX: 40, opacity: 0, duration: .7, ease: 'back.out(1.2)', stagger: .05, clearProps: 'all' });
     return () => t.revert();
   }, [day]);
   const root = useMotion(el => {
     if (calm) return;
-    gsap.fromTo(el.querySelector('.tray'), { rotationX: 40, y: 70 }, { rotationX: 0, y: 0, ease: 'none', scrollTrigger: { trigger: el, start: 'top 80%', end: 'top 15%', scrub: .5 } });
+    gsap.fromTo(el.querySelector('.lookbox'), { rotationX: 40, y: 70 }, { rotationX: 0, y: 0, ease: 'none', scrollTrigger: { trigger: el, start: 'top 80%', end: 'top 15%', scrub: .5 } });
   });
   if (!list.length) return null;
   return (
@@ -39,8 +38,8 @@ function Look() {
         <div className="look__plans" role="group" aria-label="Plan">{plans.map(o => <button type="button" key={o} aria-pressed={o === day} onClick={() => setDay(o)}>{o}</button>)}</div>
       </div>
       <div className="look__view">
-        <div className="tray tray--look" ref={view}>{list.map(p => <Link className="tray__well" to={`/piece/${p.code}`} viewTransition key={p.code}><div className="tray__piece"><Photo photo={p.photo} alt="" sizes="(max-width: 760px) 45vw, 26vw" /></div><p className="tray__name"><span>{p.name}</span><b>{rupees(p.price)}</b></p></Link>)}</div>
-        <div className="look__sum"><p aria-live="polite">The whole look, about <b>{rupees(total)}</b></p>{kept ? <Clasp to="/tray">It's on your tray</Clasp> : <Ribbon onClick={() => addToTray(list.map(p => p.code))}>Put it on my tray</Ribbon>}</div>
+        <div className="lookbox" ref={view}>{list.map(p => <Link className="lookbox__well" to={`/piece/${p.code}`} viewTransition key={p.code}><div className="lookbox__piece"><Photo photo={p.photo} alt="" sizes="(max-width: 760px) 45vw, 26vw" /></div><p className="lookbox__name"><span>{p.name}</span><b>{rupees(p.price)}</b></p></Link>)}</div>
+        <div className="look__sum"><p aria-live="polite">The whole look, about <b>{rupees(total)}</b></p></div>
       </div>
     </section>
   );

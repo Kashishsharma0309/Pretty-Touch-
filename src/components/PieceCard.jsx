@@ -1,18 +1,8 @@
 import { useRef } from 'react';
 import { Link, useViewTransitionState } from 'react-router-dom';
 import { rupees } from '../lib/catalog.js';
-import { toggleTray, useTray } from '../lib/tray.js';
 import { calm, mouse } from '../lib/motion.js';
-import { HeartIcon, Photo } from './bits.jsx';
-
-export function KeepButton({ piece, label = false }) {
-  const kept = useTray().includes(piece.code);
-  return (
-    <button type="button" className={`keep ${label ? 'keep--label' : ''}`} aria-pressed={kept} aria-label={`${kept ? 'Take off' : 'Add to'} your tray: ${piece.name}`} onClick={() => toggleTray(piece.code)}>
-      <HeartIcon />{label && <span>{kept ? 'On your tray' : 'Add to tray'}</span>}
-    </button>
-  );
-}
+import { Photo } from './bits.jsx';
 
 /* Shown like jewellery on a display card: cut corners, a pink to mint edge, and nothing printed over the photo. */
 export default function PieceCard({ piece, sizes = '(max-width: 760px) 50vw, 20vw', className = '', eager, morph = true }) {
@@ -38,7 +28,7 @@ export default function PieceCard({ piece, sizes = '(max-width: 760px) 50vw, 20v
           </div>
         </Link>
       </div>
-      <div className="card__words"><h3>{piece.name}</h3><div className="card__row"><p>{rupees(piece.price)}</p><span className="code" aria-label={`Video code ${piece.code}`}>{piece.code}</span><KeepButton piece={piece} /></div></div>
+      <div className="card__words"><h3>{piece.name}</h3><div className="card__row"><p>{rupees(piece.price)}</p><span className="code" aria-label={`Video code ${piece.code}`}>{piece.code}</span></div></div>
     </article>
   );
 }

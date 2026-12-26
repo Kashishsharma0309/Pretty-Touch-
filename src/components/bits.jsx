@@ -63,5 +63,3 @@ export function Stand() {
     </svg>
   );
 }
-
-export const HeartIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3.500 15 3.500 9A4.600 4.600 0 0 1 12 6.500 4.600 4.600 0 0 1 20.500 9C20.500 15 12 20 12 20Z" /></svg>;

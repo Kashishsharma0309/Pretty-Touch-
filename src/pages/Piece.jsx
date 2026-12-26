@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom';
 import { goesWith, rupees, useCatalog } from '../lib/catalog.js';
 import { calm } from '../lib/motion.js';
 import { Cutout, Ribbon, Photo, Stand } from '../components/bits.jsx';
-import PieceCard, { KeepButton } from '../components/PieceCard.jsx';
+import PieceCard from '../components/PieceCard.jsx';
 import NotFound from './NotFound.jsx';
 
 /* The real product on the velvet stand. Drag it to look from the side. */
@@ -55,7 +55,6 @@ function Piece({ piece, all }) {
           <dl><div><dt>Good for</dt><dd>{piece.occasions.join(', ')}</dd></div><div><dt>Sold by</dt><dd>{piece.storeName ?? 'Store to be added'}</dd></div></dl>
           <div className="piece__do">
             {piece.storeUrl ? <Ribbon href={piece.storeUrl} rel="sponsored noopener">Buy from store</Ribbon> : <p className="soon">Store link coming soon</p>}
-            <KeepButton piece={piece} label />
             <button type="button" className="plain" onClick={share}>Share</button>
             <span aria-live="polite">{said}</span>
           </div>

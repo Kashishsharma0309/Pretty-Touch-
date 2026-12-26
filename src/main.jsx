@@ -27,7 +27,6 @@ const router = createBrowserRouter([
       { path: 'explore', lazy: page(() => import('./pages/Explore.jsx')) },
       { path: 'shop', lazy: page(() => import('./pages/Shop.jsx')) },
       { path: 'piece/:code', lazy: page(() => import('./pages/Piece.jsx')) },
-      { path: 'tray', lazy: page(() => import('./pages/Tray.jsx')) },
       { path: 'about', lazy: page(() => import('./pages/About.jsx')) },
       { path: 'privacy', lazy: page(() => import('./pages/Privacy.jsx')) },
       { path: '*', Component: NotFound }

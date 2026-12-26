@@ -2,9 +2,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation, useNavigate } from 'react-router-dom';
 import { CATEGORIES, useCatalog } from '../lib/catalog.js';
 import { liftLoader, settled } from '../lib/ready.js';
-import { useTray } from '../lib/tray.js';
 import { calm, lenis, ScrollTrigger } from '../lib/motion.js';
-import { Clasp, HeartIcon } from './bits.jsx';
+import { Clasp } from './bits.jsx';
 import CodeTag from './CodeTag.jsx';
 import Name from './Name.jsx';
 
@@ -16,7 +15,7 @@ const icons = {
 const Icon = ({ name }) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.500" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={icons[name]} /></svg>;
 
 function Header({ openCode }) {
-  const tray = useTray(), { pathname, search } = useLocation(), go = useNavigate();
+  const { pathname, search } = useLocation(), go = useNavigate();
   const [tucked, setTucked] = useState(false);
   useEffect(() => {
     let last = scrollY, wait = false;
@@ -36,8 +35,7 @@ function Header({ openCode }) {
         </div>
         <Link className="head__name" to="/" viewTransition><Name /></Link>
         <div className="head__right">
-          <Link className="round" to="/shop?find=1" viewTransition aria-label="Search pieces"><Icon name="search" /></Link>
-          <Link className="round not-phone" to="/tray" viewTransition aria-label={`Your tray, ${tray.length} pieces`}><HeartIcon />{tray.length > 0 && <b key={tray.length}>{tray.length}</b>}</Link>
+          <Link className="round not-phone" to="/shop?find=1" viewTransition aria-label="Search pieces"><Icon name="search" /></Link>
         </div>
       </div>
       <nav className="head__menu not-phone" aria-label="Categories">
@@ -50,13 +48,12 @@ function Header({ openCode }) {
 }
 
 function TabBar({ openCode }) {
-  const tray = useTray();
   return (
     <nav className="tabs only-phone" aria-label="Main">
       <NavLink to="/" end viewTransition><Icon name="home" />Home</NavLink>
       <NavLink to="/explore" viewTransition><Icon name="shop" />Explore</NavLink>
       <button type="button" className="tabs__code" onClick={openCode}><i><Icon name="tag" /></i>Code</button>
-      <NavLink to="/tray" viewTransition><HeartIcon />{tray.length > 0 && <b key={tray.length}>{tray.length}</b>}Tray</NavLink>
+      <NavLink to="/shop?find=1" viewTransition><Icon name="search" />Search</NavLink>
       <NavLink to="/about" viewTransition><Icon name="about" />About</NavLink>
     </nav>
   );
@@ -87,7 +84,7 @@ function Footer() {
         <Clasp href="https://for-pretty-women.web.app/">See our clothes</Clasp>
         <div className="foot__cols">
           <nav aria-label="Shop">{CATEGORIES.map(c => <Link key={c} to={`/shop?category=${c}`} viewTransition>{c}</Link>)}</nav>
-          <nav aria-label="More"><Link to="/explore" viewTransition>Explore All</Link><Link to="/tray" viewTransition>Your tray</Link><Link to="/about" viewTransition>How we pick</Link><Link to="/privacy" viewTransition>Privacy</Link></nav>
+          <nav aria-label="More"><Link to="/explore" viewTransition>Explore All</Link><Link to="/about" viewTransition>How we pick</Link><Link to="/privacy" viewTransition>Privacy</Link></nav>
           <p>Some links here are affiliate links. If you buy through one, the store pays us a small commission and your price stays the same.</p>
           <p>Preview site: the pieces, prices and codes are placeholders. Photos from Unsplash.</p>
         </div>

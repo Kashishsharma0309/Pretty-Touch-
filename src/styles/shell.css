@@ -9,7 +9,6 @@
 .pill { padding: 0 20px 0 14px; clip-path: polygon(13px 0, 100% 0, 100% 100%, 13px 100%, 0 50%); padding-left: 22px; }
 .round { position: relative; width: 36px; border-radius: 50%; }
 .pill svg, .round svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; }
-.round b, .tabs b { position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; border-radius: 10px; background: var(--pink); color: #fff; font: 500 12px/20px Jost; text-align: center; animation: beat .55s var(--out); }
 .head__menu { height: 38px; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--gutter); background: #fff; box-shadow: inset 0 1px 0 var(--line), inset 0 -1px 0 var(--line); }
 .head__menu a { position: relative; padding: 8px 0; font-weight: 500; font-size: 14px; }
 .head__menu a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 2px; background: linear-gradient(90deg, var(--gold), var(--gold-lit), var(--gold)); transform: scaleX(0); transform-origin: right; transition: transform .5s var(--out); }
@@ -20,7 +19,6 @@
 .tabs svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; }
 .tabs .active { color: var(--pink); }
 .tabs a.active svg { transform: translateY(-1px); }
-.tabs b { top: 5px; right: calc(50% - 24px); }
 .tabs__code i { width: 48px; height: 48px; margin-top: -16px; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 34% 24%, #f0a3bb, transparent 46%), linear-gradient(160deg, #d9567f, #8a1a40); color: #fff; box-shadow: 0 4px 10px rgba(95, 23, 51, .3); }
 
 .sheet { width: min(460px, 100vw); max-width: none; max-height: none; margin: auto; padding: 0; border: 0; background: none; overflow: visible; }
